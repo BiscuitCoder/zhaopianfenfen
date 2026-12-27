@@ -20,13 +20,13 @@
 ## 概念演示
 
 <p align="center">
-  <a href="https://f.kkobj.xyz/#demo">
+  <a href="https://f.kkobj.xyz/media/promo-22s.mp4">
     <img src="website/public/media/promo-poster.webp" alt="点击观看照片分分 22 秒概念演示视频" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  点击封面前往 <a href="https://f.kkobj.xyz/#demo"><strong>官网在线观看</strong></a>（含音效），或直接打开 <a href="https://f.kkobj.xyz/media/promo-22s.mp4"><strong>MP4 视频直链</strong></a>。
+  点击封面直接播放 <a href="https://f.kkobj.xyz/media/promo-22s.mp4"><strong>MP4 视频直链</strong></a>（含音效），或前往 <a href="https://f.kkobj.xyz/#demo"><strong>官网演示板块</strong></a> 查看章节跳转。
 </p>
 
 ---
