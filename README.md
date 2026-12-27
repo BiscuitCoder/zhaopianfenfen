@@ -17,13 +17,7 @@
 
 ---
 
-## 界面预览
-
-<p align="center">
-  <img src="docs/github-banner.png" alt="照片分分界面预览与归档结构示意" width="100%" />
-</p>
-
-## 22 秒概念演示
+## 概念演示
 
 <p align="center">
   <a href="https://f.kkobj.xyz/#demo">
