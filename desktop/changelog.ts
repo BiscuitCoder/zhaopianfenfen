@@ -21,6 +21,14 @@ export const CHANGELOG_LABELS: Record<ChangelogItemType, string> = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '2.0.10',
+    date: '2026-12-27',
+    summary: '修复 macOS 扫描包含系统照片图库（.photoslibrary）的文件夹时反复弹出权限错误的问题。',
+    items: [
+      { type: 'fix', text: '扫描相册来源目录时自动跳过 .photoslibrary、.app 等 macOS 系统包及隐藏/系统目录，避免导入「图片」等目录后切回相册触发 Operation not permitted 报错。' },
+    ],
+  },
+  {
     version: '2.0.9',
     date: '2026-12-26',
     summary: '升级为通用「标签管理」并全面焕新桌面端界面，新增批量重命名、批量改格式与压缩及应用自检修复功能。',

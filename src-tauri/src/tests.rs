@@ -584,3 +584,71 @@ fn batch_rename_and_convert_tools() -> Result<()> {
     fs::remove_dir_all(tmp)?;
     Ok(())
 }
+
+#[test]
+fn open_sources_skips_macos_bundles_and_hidden_dirs() -> Result<()> {
+    let tmp = std::env::temp_dir().join(format!(
+        "bzt-bundles-{}",
+        chrono::Local::now().timestamp_nanos_opt().unwrap()
+    ));
+    let source = tmp.join("Pictures");
+    let photos_lib = source.join("照片图库.photoslibrary");
+    let old_lib = source.join("Old.photolibrary");
+    let app_bundle = source.join("Demo.app");
+    let hidden_dir = source.join(".hidden_dir");
+
+    fs::create_dir_all(photos_lib.join("originals"))?;
+    fs::create_dir_all(&old_lib)?;
+    fs::create_dir_all(app_bundle.join("Contents"))?;
+    fs::create_dir_all(&hidden_dir)?;
+
+    let gif_bytes: &[u8] = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;";
+    fs::write(source.join("ok.gif"), gif_bytes)?;
+    fs::write(photos_lib.join("originals").join("secret.jpg"), gif_bytes)?;
+    fs::write(old_lib.join("a.jpg"), gif_bytes)?;
+    fs::write(app_bundle.join("Contents").join("icon.png"), gif_bytes)?;
+    fs::write(hidden_dir.join("b.jpg"), gif_bytes)?;
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&photos_lib, fs::Permissions::from_mode(0o000))?;
+    }
+
+    let result = (|| -> Result<()> {
+        let mut lib = Library::open(tmp.join("app"))?;
+        let cid = lib.handle("POST", "classes", &json!({"name":"测试组"}))?;
+        let kid_url = format!("classes/{}/kids", cid.as_str().unwrap());
+        lib.handle("POST", &kid_url, &json!({"kids":[{"name":"小雨","original":"小雨"}]}))?;
+        let classes = lib.handle("GET", "classes", &Value::Null)?;
+        let kid_id = classes[0]["kids"][0]["id"].as_str().unwrap().to_owned();
+        let a = lib.handle("POST", "albums", &json!({"name":"测试相册","ids":[kid_id]}))?;
+        let album = a["albumId"].as_str().unwrap().to_owned();
+
+        let first = lib.open_sources(&album, vec![source.clone()])?;
+        assert!(
+            first["failures"].as_array().unwrap().is_empty(),
+            "expected no scan failures, got: {first}"
+        );
+
+        let refreshed = lib.open_sources(&album, vec![])?;
+        assert!(
+            refreshed["failures"].as_array().unwrap().is_empty(),
+            "expected no refresh failures, got: {refreshed}"
+        );
+
+        let list = lib.handle("GET", &format!("albums/{album}/photos"), &Value::Null)?;
+        let photos = list["photos"].as_array().unwrap();
+        assert_eq!(photos.len(), 1, "expected only ok.gif, got: {photos:?}");
+        assert_eq!(photos[0]["name"], "ok.gif");
+        Ok(())
+    })();
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = fs::set_permissions(&photos_lib, fs::Permissions::from_mode(0o755));
+    }
+    let _ = fs::remove_dir_all(&tmp);
+    result
+}

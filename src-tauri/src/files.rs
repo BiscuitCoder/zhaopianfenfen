@@ -126,6 +126,39 @@ pub(crate) fn archive_manifest(dir: &Path) -> Option<PathBuf> {
         .find(|path| path.is_file())
 }
 
+const IGNORED_DIR_EXTS: &[&str] = &[
+    "photoslibrary",
+    "photolibrary",
+    "migratedphotolibrary",
+    "aplibrary",
+    "musiclibrary",
+    "tvlibrary",
+    "imovielibrary",
+    "fcpbundle",
+    "app",
+    "framework",
+    "bundle",
+    "plugin",
+    "prefpane",
+    "kext",
+    "xpc",
+    "sparsebundle",
+];
+
+fn is_ignored_dirname(name: &str) -> bool {
+    if name.starts_with('.')
+        || name.eq_ignore_ascii_case("$RECYCLE.BIN")
+        || name.eq_ignore_ascii_case("System Volume Information")
+    {
+        return true;
+    }
+    Path::new(name)
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|ext| IGNORED_DIR_EXTS.contains(&ext.to_ascii_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
 fn is_ignored_filename(name: &str) -> bool {
     name.starts_with('.')
         || name.eq_ignore_ascii_case("Thumbs.db")
@@ -590,7 +623,10 @@ impl Library {
                     .into_iter()
                     .filter_entry(|e| {
                         e.path() != root
-                            && (!e.file_type().is_dir() || archive_manifest(e.path()).is_none())
+                            && (!e.file_type().is_dir()
+                                || (archive_manifest(e.path()).is_none()
+                                    && (e.depth() == 0
+                                        || !is_ignored_dirname(&e.file_name().to_string_lossy()))))
                     })
                 {
                     let e = match entry {
