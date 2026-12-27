@@ -4,6 +4,7 @@ import { HeroCanvas } from '@/components/HeroCanvas';
 import { HeroDownloads } from '@/components/HeroDownloads';
 import { GithubIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
+import { PromoVideo } from '@/components/PromoVideo';
 import { SiteHeader } from '@/components/SiteHeader';
 import { FAQ_ITEMS, RELEASE_META } from '@/lib/releases';
 
@@ -64,6 +65,21 @@ export default function HomePage() {
             </div>
 
             <HeroCanvas />
+          </div>
+        </section>
+
+        {/* 22s Concept Demo Video */}
+        <section id="demo" className="section promo-section">
+          <div className="container">
+            <div className="section-head">
+              <div className="eyebrow">概念演示</div>
+              <h2 className="section-title">22 秒看懂照片分分</h2>
+              <p className="section-desc">
+                本地原路径索引、键盘拼音秒搜打标、导出自动按标签分文件夹，内置批量重命名、压缩转格式与去水印。
+              </p>
+            </div>
+
+            <PromoVideo />
           </div>
         </section>
 

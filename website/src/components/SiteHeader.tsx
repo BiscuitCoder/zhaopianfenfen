@@ -34,6 +34,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="header-nav" aria-label="主导航">
+          <Link href="/#demo">演示视频</Link>
           <Link href="/#features">功能介绍</Link>
           <Link href="/#guide">安装说明</Link>
           <ChangelogButton className="nav-link-btn">更新日志</ChangelogButton>

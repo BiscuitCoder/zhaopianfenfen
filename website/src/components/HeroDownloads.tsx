@@ -107,6 +107,17 @@ export function HeroDownloads() {
 
       {/* Subtle secondary actions */}
       <div className="hero-sub-actions">
+        <a
+          href="#demo"
+          className="text-action-link"
+          onClick={(e) => {
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent('promo:play'));
+          }}
+        >
+          观看 22 秒演示
+        </a>
+        <span className="sub-divider" aria-hidden="true">·</span>
         <button type="button" className="text-action-btn" onClick={openChangelog}>
           查看更新日志 (v{RELEASE_META.version})
         </button>

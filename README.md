@@ -23,6 +23,18 @@
   <img src="docs/github-banner.png" alt="照片分分界面预览与归档结构示意" width="100%" />
 </p>
 
+## 22 秒概念演示
+
+<p align="center">
+  <a href="https://f.kkobj.xyz/#demo">
+    <img src="website/public/media/promo-poster.webp" alt="点击观看照片分分 22 秒概念演示视频" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  点击封面前往 <a href="https://f.kkobj.xyz/#demo"><strong>官网在线观看</strong></a>（含音效），或直接打开 <a href="https://f.kkobj.xyz/media/promo-22s.mp4"><strong>MP4 视频直链</strong></a>。
+</p>
+
 ---
 
 ## 解决什么问题
